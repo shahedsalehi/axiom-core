@@ -1,0 +1,8 @@
+# Declarative metadata for the strategy-library module (wave W7-C).
+# Parsed by app.core.modules.load_manifest; scanned data-only by
+# ModuleRegistry.discover() (which never imports this package's code).
+name = "library"
+version = "0.1.0"
+description = "Strategy-library endpoints: save, list, get, record, compare, presets, delete"
+prefix = "/api"
+permissions = []

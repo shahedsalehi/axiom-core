@@ -1,0 +1,223 @@
+symbol,name,region,group,asset_class,tier,sector,currency
+# CORE - seeded on first boot (~60). Everything below the CORE block is extended and
+# fetched lazily the first time a strategy, screen or backtest asks for it.
+# asset_class: equity | etf | index | commodity | crypto | fx
+# tier:        core | extended
+# Survivorship note: this is a SCREEN universe, not a point-in-time backtest universe.
+# A 2026 list cannot be backtested to 2005 without the names that were delisted.
+SPY,SPDR S&P 500 ETF,US,S&P500,etf,core,Broad Market,USD
+QQQ,Invesco Nasdaq-100 ETF,US,NASDAQ,etf,core,Broad Market,USD
+^NDX,Nasdaq-100 Index,US,NASDAQ,index,core,Broad Market,USD
+DIA,SPDR Dow Jones ETF,US,DJIA,etf,core,Broad Market,USD
+IWM,iShares Russell 2000 ETF,US,RUSSELL2000,etf,core,Broad Market,USD
+VTI,Vanguard Total Stock Market ETF,US,US-ETF,etf,core,Broad Market,USD
+TLT,iShares 20+ Year Treasury ETF,US,BONDS,etf,core,Bonds,USD
+IEF,iShares 7-10 Year Treasury ETF,US,BONDS,etf,core,Bonds,USD
+SHY,iShares 1-3 Year Treasury ETF,US,BONDS,etf,core,Bonds,USD
+HYG,iShares iBoxx High Yield Corporate Bond ETF,US,BONDS,etf,core,Credit,USD
+LQD,iShares iBoxx Investment Grade Corporate Bond ETF,US,BONDS,etf,core,Credit,USD
+GLD,SPDR Gold Shares ETF,US,COMMODITIES,etf,core,Gold,USD
+SLV,iShares Silver Trust,US,COMMODITIES,etf,core,Silver,USD
+USO,United States Oil Fund,US,COMMODITIES,etf,core,Oil,USD
+UNG,United States Natural Gas Fund,US,COMMODITIES,etf,core,Natural Gas,USD
+CPER,United States Copper Index Fund,US,COMMODITIES,etf,core,Copper,USD
+UUP,Invesco DB US Dollar Index Fund,US,US-ETF,etf,core,Currency,USD
+^VIX,CBOE Volatility Index,US,RISK,index,core,Volatility,USD
+XIU.TO,iShares S&P/TSX 60 Index ETF,CA,CA-ETF,etf,core,Broad Market,CAD
+XIC.TO,iShares Core S&P/TSX Capped Composite Index ETF,CA,CA-ETF,etf,core,Broad Market,CAD
+ZSP.TO,BMO S&P 500 Index ETF,CA,CA-ETF,etf,core,Broad Market,CAD
+VFV.TO,Vanguard S&P 500 Index ETF,CA,CA-ETF,etf,core,Broad Market,CAD
+VCN.TO,Vanguard FTSE Canada All Cap Index ETF,CA,CA-ETF,etf,core,Broad Market,CAD
+XEG.TO,iShares S&P/TSX Capped Energy Index ETF,CA,CA-ETF,etf,core,Energy,CAD
+XGD.TO,iShares S&P/TSX Global Gold Index ETF,CA,CA-ETF,etf,core,Gold,CAD
+ZEB.TO,BMO Equal Weight Banks Index ETF,CA,CA-ETF,etf,core,Financials,CAD
+XBB.TO,iShares Core Canadian Universe Bond Index ETF,CA,CA-ETF,etf,core,Bonds,CAD
+XRE.TO,iShares S&P/TSX Capped REIT Index ETF,CA,CA-ETF,etf,core,REITs,CAD
+XUT.TO,iShares S&P/TSX Capped Utilities Index ETF,CA,CA-ETF,etf,core,Utilities,CAD
+XFN.TO,iShares S&P/TSX Capped Financials Index ETF,CA,CA-ETF,etf,core,Financials,CAD
+RY.TO,Royal Bank of Canada,CA,TSX,equity,core,Financials,CAD
+TD.TO,Toronto-Dominion Bank,CA,TSX,equity,core,Financials,CAD
+BNS.TO,Bank of Nova Scotia,CA,TSX,equity,core,Financials,CAD
+BMO.TO,Bank of Montreal,CA,TSX,equity,core,Financials,CAD
+CM.TO,Canadian Imperial Bank of Commerce,CA,TSX,equity,core,Financials,CAD
+NA.TO,National Bank of Canada,CA,TSX,equity,core,Financials,CAD
+ENB.TO,Enbridge Inc,CA,TSX,equity,core,Energy,CAD
+TRP.TO,TC Energy Corp,CA,TSX,equity,core,Energy,CAD
+CNQ.TO,Canadian Natural Resources,CA,TSX,equity,core,Energy,CAD
+SU.TO,Suncor Energy,CA,TSX,equity,core,Energy,CAD
+CP.TO,Canadian Pacific Kansas City,CA,TSX,equity,core,Industrials,CAD
+CNR.TO,Canadian National Railway,CA,TSX,equity,core,Industrials,CAD
+SHOP.TO,Shopify Inc,CA,TSX,equity,core,Technology,CAD
+MFC.TO,Manulife Financial,CA,TSX,equity,core,Financials,CAD
+SLF.TO,Sun Life Financial,CA,TSX,equity,core,Financials,CAD
+BAM.TO,Brookfield Asset Management,CA,TSX,equity,core,Financials,CAD
+ATD.TO,Alimentation Couche-Tard,CA,TSX,equity,core,Consumer Staples,CAD
+CSU.TO,Constellation Software,CA,TSX,equity,core,Technology,CAD
+LUN.TO,Lundin Mining,CA,TSX,equity,core,Materials,CAD
+AAPL,Apple,US,S&P500,equity,core,Technology,USD
+MSFT,Microsoft,US,S&P500,equity,core,Technology,USD
+GOOGL,Alphabet Class A,US,S&P500,equity,core,Communication,USD
+AMZN,Amazon,US,S&P500,equity,core,Consumer Discretionary,USD
+NVDA,NVIDIA,US,S&P500,equity,core,Semiconductors,USD
+META,Meta Platforms,US,S&P500,equity,core,Communication,USD
+TSLA,Tesla,US,S&P500,equity,core,Consumer Discretionary,USD
+COST,Costco,US,S&P500,equity,core,Consumer Staples,USD
+JPM,JPMorgan Chase,US,S&P500,equity,core,Financials,USD
+VNQ,Vanguard Real Estate ETF,US,US-ETF,etf,core,REITs,USD
+SMH,VanEck Semiconductor ETF,US,US-ETF,etf,core,Semiconductors,USD
+# EXTENDED - fetched on first use, never seeded automatically
+EEM,iShares MSCI Emerging Markets ETF,US,US-ETF,etf,extended,Emerging Markets,USD
+EFA,iShares MSCI EAFE ETF,US,US-ETF,etf,extended,International,USD
+VWO,Vanguard FTSE Emerging Markets ETF,US,US-ETF,etf,extended,Emerging Markets,USD
+IJR,iShares Core S&P Small-Cap ETF,US,US-ETF,etf,extended,Small Cap,USD
+IJH,iShares Core S&P Mid-Cap ETF,US,US-ETF,etf,extended,Mid Cap,USD
+MDY,SPDR S&P MidCap 400 ETF,US,US-ETF,etf,extended,Mid Cap,USD
+RSP,Invesco S&P 500 Equal Weight ETF,US,US-ETF,etf,extended,Broad Market,USD
+SCHD,Schwab US Dividend Equity ETF,US,US-ETF,etf,extended,Dividend,USD
+VIG,Vanguard Dividend Appreciation ETF,US,US-ETF,etf,extended,Dividend,USD
+VYM,Vanguard High Dividend Yield ETF,US,US-ETF,etf,extended,Dividend,USD
+QQQM,Invesco Nasdaq-100 ETF,US,NASDAQ,etf,extended,Broad Market,USD
+ARKK,ARK Innovation ETF,US,US-ETF,etf,extended,Thematic,USD
+XLE,Energy Select Sector SPDR Fund,US,US-ETF,etf,extended,Energy,USD
+XLF,Financial Select Sector SPDR Fund,US,US-ETF,etf,extended,Financials,USD
+XLK,Technology Select Sector SPDR Fund,US,US-ETF,etf,extended,Technology,USD
+XLV,Health Care Select Sector SPDR Fund,US,US-ETF,etf,extended,Health Care,USD
+XLI,Industrial Select Sector SPDR Fund,US,US-ETF,etf,extended,Industrials,USD
+XLU,Utilities Select Sector SPDR Fund,US,US-ETF,etf,extended,Utilities,USD
+XLP,Consumer Staples Select Sector SPDR Fund,US,US-ETF,etf,extended,Consumer Staples,USD
+XLY,Consumer Discretionary Select Sector SPDR Fund,US,US-ETF,etf,extended,Consumer Discretionary,USD
+XLB,Materials Select Sector SPDR Fund,US,US-ETF,etf,extended,Materials,USD
+GDX,VanEck Gold Miners ETF,US,US-ETF,etf,extended,Gold,USD
+GDXJ,VanEck Junior Gold Miners ETF,US,US-ETF,etf,extended,Gold,USD
+XME,SPDR S&P Metals & Mining ETF,US,US-ETF,etf,extended,Materials,USD
+KRE,SPDR S&P Regional Banking ETF,US,US-ETF,etf,extended,Financials,USD
+IBB,iShares Biotechnology ETF,US,US-ETF,etf,extended,Health Care,USD
+TAN,Invesco Solar ETF,US,US-ETF,etf,extended,Clean Energy,USD
+ICLN,iShares Global Clean Energy ETF,US,US-ETF,etf,extended,Clean Energy,USD
+COPX,Global X Copper Miners ETF,US,US-ETF,etf,extended,Copper,USD
+URA,Global X Uranium ETF,US,US-ETF,etf,extended,Uranium,USD
+XAW.TO,iShares Core MSCI All Country World ex Canada Index ETF,CA,CA-ETF,etf,extended,Global,CAD
+XEQT.TO,iShares Core Equity ETF Portfolio,CA,CA-ETF,etf,extended,Balanced,CAD
+VEQT.TO,Vanguard All-Equity ETF Portfolio,CA,CA-ETF,etf,extended,Balanced,CAD
+VGRO.TO,Vanguard Growth ETF Portfolio,CA,CA-ETF,etf,extended,Balanced,CAD
+XBAL.TO,iShares Core Balanced ETF Portfolio,CA,CA-ETF,etf,extended,Balanced,CAD
+VBAL.TO,Vanguard Balanced ETF Portfolio,CA,CA-ETF,etf,extended,Balanced,CAD
+ZAG.TO,BMO Aggregate Bond Index ETF,CA,CA-ETF,etf,extended,Bonds,CAD
+ZFL.TO,BMO Long Federal Bond Index ETF,CA,CA-ETF,etf,extended,Bonds,CAD
+XSB.TO,iShares Core Canadian Short Term Bond Index ETF,CA,CA-ETF,etf,extended,Bonds,CAD
+XEI.TO,iShares S&P/TSX Composite High Dividend Index ETF,CA,CA-ETF,etf,extended,Dividend,CAD
+XDV.TO,iShares Canadian Select Dividend Index ETF,CA,CA-ETF,etf,extended,Dividend,CAD
+VDY.TO,Vanguard FTSE Canadian High Dividend Yield Index ETF,CA,CA-ETF,etf,extended,Dividend,CAD
+CDZ.TO,iShares S&P/TSX Canadian Dividend Aristocrats Index ETF,CA,CA-ETF,etf,extended,Dividend,CAD
+XCG.TO,iShares Canadian Growth Index ETF,CA,CA-ETF,etf,extended,Growth,CAD
+XIT.TO,iShares S&P/TSX Capped Information Technology Index ETF,CA,CA-ETF,etf,extended,Technology,CAD
+XST.TO,iShares S&P/TSX Capped Consumer Staples Index ETF,CA,CA-ETF,etf,extended,Consumer Staples,CAD
+XMA.TO,iShares S&P/TSX Capped Materials Index ETF,CA,CA-ETF,etf,extended,Materials,CAD
+XSU.TO,iShares S&P/TSX Capped Consumer Discretionary Index ETF,CA,CA-ETF,etf,extended,Consumer Discretionary,CAD
+XCS.TO,iShares S&P/TSX SmallCap Index ETF,CA,CA-ETF,etf,extended,Small Cap,CAD
+ZGD.TO,BMO Equal Weight Global Gold Index ETF,CA,CA-ETF,etf,extended,Gold,CAD
+CGL.TO,iShares Gold Bullion ETF,CA,CA-ETF,etf,extended,Gold,CAD
+MNT.TO,Royal Canadian Mint ETR Gold,CA,CA-ETF,etf,extended,Gold,CAD
+GOOG,Alphabet Class C,US,NASDAQ,equity,extended,Communication,USD
+BRK-B,Berkshire Hathaway Class B,US,S&P500,equity,extended,Financials,USD
+LLY,Eli Lilly,US,S&P500,equity,extended,Health Care,USD
+AVGO,Broadcom,US,NASDAQ,equity,extended,Semiconductors,USD
+UNH,UnitedHealth Group,US,S&P500,equity,extended,Health Care,USD
+XOM,Exxon Mobil,US,S&P500,equity,extended,Energy,USD
+V,Visa,US,S&P500,equity,extended,Financials,USD
+MA,Mastercard,US,S&P500,equity,extended,Financials,USD
+PG,Procter & Gamble,US,S&P500,equity,extended,Consumer Staples,USD
+JNJ,Johnson & Johnson,US,S&P500,equity,extended,Health Care,USD
+HD,Home Depot,US,S&P500,equity,extended,Consumer Discretionary,USD
+MRK,Merck,US,S&P500,equity,extended,Health Care,USD
+ABBV,AbbVie,US,S&P500,equity,extended,Health Care,USD
+CVX,Chevron,US,S&P500,equity,extended,Energy,USD
+KO,Coca-Cola,US,S&P500,equity,extended,Consumer Staples,USD
+PEP,PepsiCo,US,NASDAQ,equity,extended,Consumer Staples,USD
+ADBE,Adobe,US,NASDAQ,equity,extended,Technology,USD
+CRM,Salesforce,US,S&P500,equity,extended,Technology,USD
+NFLX,Netflix,US,NASDAQ,equity,extended,Communication,USD
+AMD,Advanced Micro Devices,US,NASDAQ,equity,extended,Semiconductors,USD
+INTC,Intel,US,NASDAQ,equity,extended,Semiconductors,USD
+CSCO,Cisco Systems,US,NASDAQ,equity,extended,Technology,USD
+ORCL,Oracle,US,S&P500,equity,extended,Technology,USD
+IBM,IBM,US,S&P500,equity,extended,Technology,USD
+QCOM,Qualcomm,US,NASDAQ,equity,extended,Semiconductors,USD
+TXN,Texas Instruments,US,NASDAQ,equity,extended,Semiconductors,USD
+MU,Micron Technology,US,NASDAQ,equity,extended,Semiconductors,USD
+AMAT,Applied Materials,US,NASDAQ,equity,extended,Semiconductors,USD
+LRCX,Lam Research,US,NASDAQ,equity,extended,Semiconductors,USD
+CAT,Caterpillar,US,S&P500,equity,extended,Industrials,USD
+DE,Deere & Co,US,S&P500,equity,extended,Industrials,USD
+BA,Boeing,US,S&P500,equity,extended,Industrials,USD
+GE,GE Aerospace,US,S&P500,equity,extended,Industrials,USD
+HON,Honeywell,US,NASDAQ,equity,extended,Industrials,USD
+MCD,McDonald's,US,S&P500,equity,extended,Consumer Discretionary,USD
+NKE,Nike,US,S&P500,equity,extended,Consumer Discretionary,USD
+SBUX,Starbucks,US,NASDAQ,equity,extended,Consumer Discretionary,USD
+DIS,Walt Disney,US,S&P500,equity,extended,Communication,USD
+VZ,Verizon,US,S&P500,equity,extended,Communication,USD
+T,AT&T,US,S&P500,equity,extended,Communication,USD
+WMT,Walmart,US,S&P500,equity,extended,Consumer Staples,USD
+PFE,Pfizer,US,S&P500,equity,extended,Health Care,USD
+AMGN,Amgen,US,NASDAQ,equity,extended,Health Care,USD
+GILD,Gilead Sciences,US,NASDAQ,equity,extended,Health Care,USD
+PLTR,Palantir,US,NASDAQ,equity,extended,Technology,USD
+BCE.TO,BCE Inc,CA,TSX,equity,extended,Communication,CAD
+T.TO,TELUS Corp,CA,TSX,equity,extended,Communication,CAD
+RCI-B.TO,Rogers Communications Class B,CA,TSX,equity,extended,Communication,CAD
+QSR.TO,Restaurant Brands International,CA,TSX,equity,extended,Consumer Discretionary,CAD
+WCN.TO,Waste Connections,CA,TSX,equity,extended,Industrials,CAD
+TRI.TO,Thomson Reuters,CA,TSX,equity,extended,Technology,CAD
+OTEX.TO,Open Text,CA,TSX,equity,extended,Technology,CAD
+CVE.TO,Cenovus Energy,CA,TSX,equity,extended,Energy,CAD
+IMO.TO,Imperial Oil,CA,TSX,equity,extended,Energy,CAD
+TOU.TO,Tourmaline Oil,CA,TSX,equity,extended,Energy,CAD
+ARX.TO,ARC Resources,CA,TSX,equity,extended,Energy,CAD
+PPL.TO,Pembina Pipeline,CA,TSX,equity,extended,Energy,CAD
+FTS.TO,Fortis Inc,CA,TSX,equity,extended,Utilities,CAD
+EMA.TO,Emera Inc,CA,TSX,equity,extended,Utilities,CAD
+H.TO,Hydro One,CA,TSX,equity,extended,Utilities,CAD
+AQN.TO,Algonquin Power & Utilities,CA,TSX,equity,extended,Utilities,CAD
+CU.TO,Canadian Utilities,CA,TSX,equity,extended,Utilities,CAD
+WSP.TO,WSP Global,CA,TSX,equity,extended,Industrials,CAD
+STN.TO,Stantec,CA,TSX,equity,extended,Industrials,CAD
+MG.TO,Magna International,CA,TSX,equity,extended,Consumer Discretionary,CAD
+DOO.TO,BRP Inc,CA,TSX,equity,extended,Consumer Discretionary,CAD
+TFII.TO,TFI International,CA,TSX,equity,extended,Industrials,CAD
+SAP.TO,Saputo Inc,CA,TSX,equity,extended,Consumer Staples,CAD
+K.TO,Kinross Gold,CA,TSX,equity,extended,Gold,CAD
+NTR.TO,Nutrien,CA,TSX,equity,extended,Materials,CAD
+FNV.TO,Franco-Nevada,CA,TSX,equity,extended,Gold,CAD
+AEM.TO,Agnico Eagle Mines,CA,TSX,equity,extended,Gold,CAD
+CCO.TO,Cameco,CA,TSX,equity,extended,Uranium,CAD
+IVN.TO,Ivanhoe Mines,CA,TSX,equity,extended,Copper,CAD
+CS.TO,Capstone Copper,CA,TSX,equity,extended,Copper,CAD
+FM.TO,First Quantum Minerals,CA,TSX,equity,extended,Copper,CAD
+HBM.TO,Hudbay Minerals,CA,TSX,equity,extended,Copper,CAD
+WPM.TO,Wheaton Precious Metals,CA,TSX,equity,extended,Gold,CAD
+URNM,Sprott Uranium Miners ETF,US,US-ETF,etf,extended,Uranium,USD
+ITA,iShares US Aerospace & Defense ETF,US,US-ETF,etf,extended,Defence,USD
+JETS,US Global Jets ETF,US,US-ETF,etf,extended,Travel,USD
+XHB,SPDR S&P Homebuilders ETF,US,US-ETF,etf,extended,Housing,USD
+TIP,iShares TIPS Bond ETF,US,BONDS,etf,extended,Bonds,USD
+BND,Vanguard Total Bond Market ETF,US,BONDS,etf,extended,Bonds,USD
+AGG,iShares Core US Aggregate Bond ETF,US,BONDS,etf,extended,Bonds,USD
+EMB,iShares JPMorgan USD Emerging Markets Bond ETF,US,BONDS,etf,extended,Credit,USD
+IYR,iShares US Real Estate ETF,US,US-ETF,etf,extended,REITs,USD
+XLRE,Real Estate Select Sector SPDR Fund,US,US-ETF,etf,extended,REITs,USD
+COIN,Coinbase Global,US,NASDAQ,equity,extended,Crypto,USD
+MSTR,Strategy Inc,US,NASDAQ,equity,extended,Crypto,USD
+SMCI,Super Micro Computer,US,NASDAQ,equity,extended,Technology,USD
+ARM,Arm Holdings,US,NASDAQ,equity,extended,Semiconductors,USD
+TSM,Taiwan Semiconductor Manufacturing,US,NYSE,equity,extended,Semiconductors,USD
+GC=F,Gold Futures,US,FUTURES,commodity,extended,Gold,USD
+SI=F,Silver Futures,US,FUTURES,commodity,extended,Silver,USD
+HG=F,Copper Futures,US,FUTURES,commodity,extended,Copper,USD
+CL=F,Crude Oil Futures,US,FUTURES,commodity,extended,Oil,USD
+NG=F,Natural Gas Futures,US,FUTURES,commodity,extended,Natural Gas,USD
+ZC=F,Corn Futures,US,FUTURES,commodity,extended,Agriculture,USD
+ZW=F,Wheat Futures,US,FUTURES,commodity,extended,Agriculture,USD
+ZS=F,Soybean Futures,US,FUTURES,commodity,extended,Agriculture,USD
+BTC-USD,Bitcoin,US,CRYPTO,crypto,extended,Crypto,USD
+ETH-USD,Ethereum,US,CRYPTO,crypto,extended,Crypto,USD

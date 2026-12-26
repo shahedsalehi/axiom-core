@@ -1,0 +1,8 @@
+# Declarative metadata for the economic simulator module.
+# Parsed by app.core.modules.load_manifest; scanned data-only by
+# ModuleRegistry.discover() (which never imports this package's code).
+name = "econ"
+version = "0.1.0"
+description = "Hybrid macro-micro economic simulator: state, Monte Carlo sandbox, fork lineage and briefings"
+prefix = "/api"
+permissions = []

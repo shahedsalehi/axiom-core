@@ -1,0 +1,11 @@
+include CONTRIBUTING.md
+include CHANGELOG.md
+include SECURITY.md
+include docs/API.md
+include docs/architecture.md
+include docs/operations.md
+include docs/SECURITY-MODEL.md
+include docs/reproduce-a-swing-backtest.md
+include docs/synthetic-swing-report.png
+include examples/swing-bars.csv
+include tools/reproduce-swing-example.py

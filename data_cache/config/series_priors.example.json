@@ -1,0 +1,509 @@
+{
+  "_meta": {
+    "description": "Expected series characteristics per symbol (P0-4 series priors). Copy to series_priors.json to override locally; series_priors.json is gitignored.",
+    "freq": "Pandas-style daily bar label; validator infers it from median bar spacing. Must be 1D, 1W or 1M - those are the only values _infer_freq returns.",
+    "price_range": "Plausible all-time price band; checks apply +/-20% slack on both ends.",
+    "adjusted": "Whether cached bars are expected split/dividend-adjusted (else raw).",
+    "version": 1
+  },
+  "SPY": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      350,
+      650
+    ],
+    "adjusted": true,
+    "notes": "S&P500 ETF"
+  },
+  "QQQ": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      250,
+      650
+    ],
+    "adjusted": true,
+    "notes": "Nasdaq-100 ETF"
+  },
+  "^NDX": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      10000,
+      30000
+    ],
+    "adjusted": true,
+    "notes": "Nasdaq-100 Index"
+  },
+  "DIA": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      250,
+      500
+    ],
+    "adjusted": true,
+    "notes": "Dow Jones ETF"
+  },
+  "IWM": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      150,
+      300
+    ],
+    "adjusted": true,
+    "notes": "Russell 2000 ETF"
+  },
+  "TLT": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      80,
+      150
+    ],
+    "adjusted": true,
+    "notes": "20Y Treasury ETF"
+  },
+  "GLD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      150,
+      350
+    ],
+    "adjusted": true,
+    "notes": "Gold ETF"
+  },
+  "^VIX": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      10,
+      80
+    ],
+    "adjusted": true,
+    "notes": "Volatility Index"
+  },
+  "RY.TO": {
+    "currency": "CAD",
+    "freq": "1D",
+    "price_range": [
+      100,
+      250
+    ],
+    "adjusted": true,
+    "notes": "Royal Bank of Canada"
+  },
+  "TD.TO": {
+    "currency": "CAD",
+    "freq": "1D",
+    "price_range": [
+      60,
+      120
+    ],
+    "adjusted": true,
+    "notes": "Toronto-Dominion Bank"
+  },
+  "BNS.TO": {
+    "currency": "CAD",
+    "freq": "1D",
+    "price_range": [
+      50,
+      110
+    ],
+    "adjusted": true,
+    "notes": "Bank of Nova Scotia"
+  },
+  "SHOP.TO": {
+    "currency": "CAD",
+    "freq": "1D",
+    "price_range": [
+      50,
+      200
+    ],
+    "adjusted": true,
+    "notes": "Shopify Inc"
+  },
+  "CNQ.TO": {
+    "currency": "CAD",
+    "freq": "1D",
+    "price_range": [
+      30,
+      90
+    ],
+    "adjusted": true,
+    "notes": "Canadian Natural Resources"
+  },
+  "CP.TO": {
+    "currency": "CAD",
+    "freq": "1D",
+    "price_range": [
+      80,
+      140
+    ],
+    "adjusted": true,
+    "notes": "Canadian Pacific Railway"
+  },
+  "BMO.TO": {
+    "currency": "CAD",
+    "freq": "1D",
+    "price_range": [
+      80,
+      160
+    ],
+    "adjusted": true,
+    "notes": "Bank of Montreal"
+  },
+  "ENB.TO": {
+    "currency": "CAD",
+    "freq": "1D",
+    "price_range": [
+      40,
+      70
+    ],
+    "adjusted": true,
+    "notes": "Enbridge Inc"
+  },
+  "MFC.TO": {
+    "currency": "CAD",
+    "freq": "1D",
+    "price_range": [
+      18,
+      45
+    ],
+    "adjusted": true,
+    "notes": "Manulife Financial"
+  },
+  "LUN.TO": {
+    "currency": "CAD",
+    "freq": "1D",
+    "price_range": [
+      8,
+      30
+    ],
+    "adjusted": true,
+    "notes": "Lundin Mining"
+  },
+  "AAPL": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      150,
+      350
+    ],
+    "adjusted": true,
+    "notes": "Apple"
+  },
+  "MSFT": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      300,
+      600
+    ],
+    "adjusted": true,
+    "notes": "Microsoft"
+  },
+  "GOOGL": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      120,
+      300
+    ],
+    "adjusted": true,
+    "notes": "Alphabet"
+  },
+  "AMZN": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      100,
+      250
+    ],
+    "adjusted": true,
+    "notes": "Amazon"
+  },
+  "NVDA": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      80,
+      250
+    ],
+    "adjusted": true,
+    "notes": "NVIDIA"
+  },
+  "META": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      200,
+      600
+    ],
+    "adjusted": true,
+    "notes": "Meta Platforms"
+  },
+  "TSLA": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      150,
+      500
+    ],
+    "adjusted": true,
+    "notes": "Tesla"
+  },
+  "COST": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      600,
+      1200
+    ],
+    "adjusted": true,
+    "notes": "Costco"
+  },
+  "JPM": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      120,
+      300
+    ],
+    "adjusted": true,
+    "notes": "JPMorgan"
+  },
+  "BTC-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      15000,
+      120000
+    ],
+    "adjusted": true,
+    "notes": "Bitcoin"
+  },
+  "ETH-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      1500,
+      6000
+    ],
+    "adjusted": true,
+    "notes": "Ethereum"
+  },
+  "USDT-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      0.99,
+      1.01
+    ],
+    "adjusted": true,
+    "notes": "Tether stablecoin"
+  },
+  "BNB-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      200,
+      800
+    ],
+    "adjusted": true,
+    "notes": "BNB"
+  },
+  "SOL-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      20,
+      300
+    ],
+    "adjusted": true,
+    "notes": "Solana"
+  },
+  "XRP-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      0.3,
+      3.0
+    ],
+    "adjusted": true,
+    "notes": "XRP"
+  },
+  "ADA-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      0.2,
+      2.0
+    ],
+    "adjusted": true,
+    "notes": "Cardano"
+  },
+  "DOGE-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      0.05,
+      0.8
+    ],
+    "adjusted": true,
+    "notes": "Dogecoin"
+  },
+  "AVAX-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      10,
+      80
+    ],
+    "adjusted": true,
+    "notes": "Avalanche"
+  },
+  "DOT-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      3,
+      20
+    ],
+    "adjusted": true,
+    "notes": "Polkadot"
+  },
+  "TRX-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      0.05,
+      0.4
+    ],
+    "adjusted": true,
+    "notes": "TRON"
+  },
+  "LINK-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      5,
+      40
+    ],
+    "adjusted": true,
+    "notes": "Chainlink"
+  },
+  "USDC-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      0.99,
+      1.01
+    ],
+    "adjusted": true,
+    "notes": "USD Coin stablecoin"
+  },
+  "DAI-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      0.99,
+      1.01
+    ],
+    "adjusted": true,
+    "notes": "Dai stablecoin"
+  },
+  "TON-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      1,
+      10
+    ],
+    "adjusted": true,
+    "notes": "Toncoin"
+  },
+  "SHIB-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      5e-06,
+      8e-05
+    ],
+    "adjusted": true,
+    "notes": "Shiba Inu"
+  },
+  "LTC-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      50,
+      300
+    ],
+    "adjusted": true,
+    "notes": "Litecoin"
+  },
+  "BCH-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      150,
+      600
+    ],
+    "adjusted": true,
+    "notes": "Bitcoin Cash"
+  },
+  "WLD-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      1,
+      12
+    ],
+    "adjusted": true,
+    "notes": "Worldcoin"
+  },
+  "ATOM-USD": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      4,
+      20
+    ],
+    "adjusted": true,
+    "notes": "Cosmos"
+  },
+  "BRK-B": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      300,
+      700
+    ],
+    "adjusted": true,
+    "notes": "Berkshire Hathaway B"
+  },
+  "VTI": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      180,
+      350
+    ],
+    "adjusted": true,
+    "notes": "Vanguard Total Market ETF"
+  },
+  "XLK": {
+    "currency": "USD",
+    "freq": "1D",
+    "price_range": [
+      150,
+      300
+    ],
+    "adjusted": true,
+    "notes": "Technology Select Sector SPDR"
+  }
+}

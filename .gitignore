@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Node / SvelteKit
+node_modules/
+build/
+.svelte-kit/
+package/
+
+# Data caches and runtime artifacts
+# Runtime state (event journal, sqlite db)
+# (P0-4 series priors: live series_priors.json ignored, .example.json tracked)
+data_cache/*
+!data_cache/config/
+data_cache/config/*
+!data_cache/config/series_priors.example.json
+data_cache/config/series_priors.json
+backend/data_cache/*
+!backend/data_cache/config/
+backend/data_cache/config/*
+!backend/data_cache/config/series_priors.example.json
+backend/data_cache/config/series_priors.json
+backend/data/voice/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Secrets / key material
+*.bak.uns
+*.key
+
+# Temp ops helpers (agent)
+tmp_*
+tmp_*.log
+push_result.txt
+opencode.json
+
+# Local test/dev scaffolding (not part of the app)
+# .tools\ holds shims that work around a sandbox quirk where the temp
+# directories pytest/pip create cannot then be written to.
+.pytmp/
+.piptmp/
+.tools/
+
+# Transient artifacts from atomic file writers (write-to-temp-then-rename).
+# A leftover one would otherwise be committed; it also crashes Vite's watcher.
+*.tmp
+*.tmpdir/
+
+# Scratch verification outputs (agent)
+backend/import_check.txt
+backend/pytest_full.txt
+backend/pytest_out.txt
+web/check2.txt
+web/check_out.txt
+self-hosted-summary.md
+investor-summary.md
+
+# Tool caches and verification receipts
+.pytest_cache/
+.ruff_cache/
+verification_receipt.json
+

@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "slug": "earnings_calendar",
+  "version": "1.0.0",
+  "description": "Reference data-provider plugin: forward earnings date estimates with evidence receipts and claim-linter metadata.",
+  "entrypoint": "earnings_calendar:EarningsCalendarPlugin",
+  "tier": "reference",
+  "license": "MIT",
+  "permissions": ["data.provider", "routes.mount", "ui.panel", "agent.tools"],
+  "tools": [
+    {
+      "name": "earnings_ext_lookup",
+      "description": "Return provider earnings date estimates (never confirmed company announcements) with UTC lookup timestamp.",
+      "command": "lookup_estimates",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbols": {"type": "array", "items": {"type": "string"}},
+          "days": {"type": "integer", "minimum": 1, "maximum": 180}
+        },
+        "required": ["symbols"]
+      },
+      "mutates": false,
+      "mcp_export": true,
+      "evidence": {
+        "kind": "event",
+        "symbol_field": "symbol",
+        "metric_field": "event_type",
+        "value_field": "estimate_date",
+        "unit": "iso_date",
+        "as_of_field": "checked_at",
+        "calibrated": true
+      }
+    }
+  ],
+  "ui": {
+    "label": "Earnings Calendar",
+    "icon": "calendar-days",
+    "views": [{"id": "upcoming", "title": "Upcoming Estimates", "data_endpoint": "GET /upcoming"}],
+    "links": [
+      {"label": "Calendar", "href": "/events"}
+    ]
+  }
+}

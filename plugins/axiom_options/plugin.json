@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "slug": "axiom_options",
+  "version": "1.0.0",
+  "description": "Optional Black-Scholes options pricing & Greeks extension (single-leg long-only swing convention).",
+  "entrypoint": "axiom_options:AxiomOptionsPlugin",
+  "tier": "optional",
+  "license": "MIT",
+  "permissions": ["routes.mount", "ui.panel", "market_data.read", "agent.tools"],
+  "tools": [
+    {
+      "name": "options_ext_bs_price",
+      "description": "Compute theoretical Black-Scholes call/put price and delta (MODEL OUTPUT, calibrated=false).",
+      "command": "bs_price",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spot": {"type": "number"},
+          "strike": {"type": "number"},
+          "dte": {"type": "integer"},
+          "iv": {"type": "number"},
+          "rate": {"type": "number"},
+          "kind": {"type": "string", "enum": ["call", "put"]}
+        },
+        "required": ["spot", "strike", "dte", "iv"]
+      },
+      "mutates": false,
+      "mcp_export": true,
+      "evidence": {"kind": "simulation", "unit": "USD", "calibrated": false}
+    }
+  ],
+  "ui": {
+    "label": "Options Lab",
+    "icon": "sigma",
+    "views": [{"id": "main", "title": "BS Pricer", "data_endpoint": "GET /defaults"}]
+  }
+}

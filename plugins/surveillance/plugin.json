@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "slug": "surveillance",
+  "version": "1.0.0",
+  "description": "Experimental example: personal deterministic trade-journal behavior heuristics (not regulatory surveillance).",
+  "entrypoint": "surveillance:SurveillancePlugin",
+  "tier": "experimental",
+  "license": "MIT",
+  "permissions": ["routes.mount", "ui.panel", "agent.tools"],
+  "tools": [
+    {
+      "name": "surveillance_ext_check",
+      "description": "Analyze supplied personal trade records for revenge-window, overtrading, and small-R exit heuristics.",
+      "command": "check_behavior",
+      "parameters": {"type": "object", "properties": {"trades": {"type": "array"}}},
+      "mutates": false,
+      "mcp_export": false
+    }
+  ],
+  "ui": {
+    "label": "Behavior Review",
+    "icon": "radar",
+    "views": [{"id": "main", "title": "Journal Heuristics", "data_endpoint": "GET /rules"}]
+  }
+}

@@ -1,0 +1,122 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axiom-trading-desk"
+version = "1.0.0"
+description = "Self-hosted, verifiable quantitative research desk with a plugin authoring & verification harness (and optional swing-trading desk plugin)."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "pydantic>=2.6",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    # Parquet engine for the local bar cache: app/data/local_cache.py loads bars
+    # with pd.read_parquet, and pandas ships no parquet engine of its own.
+    "pyarrow>=15",
+    # Read-only SQL analytics over the same parquet bar cache
+    # (app/core/analytics_db.py). Analytics only — never the write path:
+    # all writes go through SQLite (app/core/db.py).
+    "duckdb>=1.0",
+    "yfinance>=0.2.40",
+    "requests>=2.31",
+    "edge-tts>=6.1",
+    "trafilatura>=1.12",
+    "vaderSentiment>=3.3.2",
+    # FastAPI refuses to start when a route declares File()/UploadFile without this
+    # installed, and `POST /api/backup/restore` does. On a dev box it was present
+    # transitively; a clean `pip install .` produced an app that could not boot — caught by
+    # building the Docker image, which is the point of that smoke test.
+    "python-multipart>=0.0.9",
+    # Five-field cron with DST, for the job scheduler (P2). Small, BSD, pure Python.
+    # Interval and one-shot schedules keep working if this import is ever unavailable;
+    # only cron expressions need it. Pinned so the gate cannot shift under us.
+    "croniter>=6.0,<7",
+    # The `axiom` CLI and `axiom-mcp` server are installed entry points and import httpx
+    # at runtime. It used to live only in `dev`, so `pip install .` produced a CLI that
+    # raised ModuleNotFoundError on its first command while the dev box passed.
+    "httpx>=0.27",
+]
+
+[dependency-groups]
+reader = ["fastapi>=0.110", "pydantic>=2.6", "requests>=2.31", "uvicorn>=0.29"]
+
+[project.scripts]
+# The terminal client and the MCP server. Both are thin HTTP clients of the running backend:
+# neither dispatches tools itself, so there is one tool-dispatch implementation and the audit
+# ledger, provenance and HITL gates all still apply.
+axiom = "axiom_cli.cli:main"
+axiom-mcp = "axiom_mcp.__main__:main"
+
+[project.optional-dependencies]
+# httpx is required by starlette.testclient, so every HTTP-contract test needs
+# it; FastAPI does not pull it in on its own.
+# ruff is PINNED: it is a blocking CI gate, and an unpinned linter means the gate
+# can start failing (or silently stop catching things) the day a new release
+# changes the rule set. Bump it deliberately.
+dev = ["pytest", "pytest-timeout", "ruff==0.17.0", "httpx"]
+# P1-3 Hybrid RAG: optional embedding backend (lease, don't build). NOT a hard
+# dependency -- the app runs pure-trigram without it; install via
+# `pip install -e ".[rag]"` only when AXIOM_RAG_EMBEDDING=local and a real
+# sentence-transformers model is wanted.
+rag = ["sentence-transformers>=2.2"]
+
+# WHAT TO PACKAGE -- required, not cosmetic. Without this, setuptools falls back to
+# flat-layout auto-discovery, finds several top-level candidates (`web`, `backend`,
+# `plugins`, `scaffolds`, `data_cache`) and REFUSES to build:
+#
+#   error: Multiple top-level packages discovered in a flat-layout
+#
+# That is CI's third step (`pip install -e ".[dev]"`), so every `ci` run died there
+# in ~15 seconds, before pytest ever ran. It is also why the package was never
+# installed on the dev box: `pip show axiom-trading-desk` reports "not found", and
+# the suite passes only because pytest is told `pythonpath = ["backend"]` below.
+#
+# The importable package is `app`, which lives under `backend/`. Say so explicitly.
+[tool.setuptools]
+package-dir = { "" = "backend" }
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["app*", "axiom_cli*", "axiom_mcp*"]
+
+# The universe catalog is DATA, not code. Without this an installed wheel ships the loader
+# and not the CSV, so `import app.universe` raises FileNotFoundError only after `pip install .`
+# — the same "works from a checkout, fails installed" trap as an undeclared dependency.
+[tool.setuptools.package-data]
+app = [
+    "universe.csv",
+    "swing_universe.csv",
+    # Built-in skills are files on disk by design (the `skills` table is only an index).
+    # A wheel without them lists zero built-in skills and every `read_skill` fails.
+    "skills/builtin/*/SKILL.md",
+    "skills/builtin/*/*",
+    # Module manifests drive the module registry / AXIOM_DISABLED_MODULES UI.
+    "modules/*/module.toml",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+# W3: pin the lint gate to the classic stable rule set. Modern ruff (>=0.16)
+# ships a much wider default selection (~700 findings on this codebase); broader
+# ruleset triage is a separate follow-up, not a CI gate.
+[tool.ruff.lint]
+select = ["E", "F"]
+# E501 (line-too-long) is a formatting concern rather than a correctness one: it
+# fights any auto-formatter, and it accounted for 289 of the 412 findings that
+# were failing the lint gate. Everything else in E/F is a real code-hygiene rule
+# and stays enforced - unused imports and variables, ambiguous names, undefined
+# names, shadowed builtins.
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]

@@ -1,0 +1,18 @@
+# One plugin directory name or slug per line. Lines starting with '#' are ignored.
+# Reference templates (disabled by default — enable via /plugins or `axiom plugin enable <slug>`)
+watchlists
+earnings_calendar
+momentum_strategy
+tiingo_data
+# Experimental example plugins (disabled by default)
+shortlocate
+voice
+surveillance
+unusual
+day_desk
+# Optional domain plugins (disabled by default)
+axiom_crypto
+axiom_options
+axiom_journal
+axiom_workflows
+axiom_broker_desk

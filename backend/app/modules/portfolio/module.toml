@@ -1,0 +1,6 @@
+# Declarative metadata for the portfolio module (plan P1).
+name = "portfolio"
+version = "0.1.0"
+description = "Portfolio policy, position ledger, bucket allocation and broker reconciliation"
+prefix = "/api"
+permissions = []

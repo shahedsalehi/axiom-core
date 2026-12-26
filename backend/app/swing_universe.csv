@@ -1,0 +1,89 @@
+# Swing universe: tradable at Alpaca (US-listed), liquid, suitable for 3-30 day holds.
+# Columns match universe.csv so the same loaders and UI can read it. `group` marks the sleeve.
+symbol,name,region,group,asset_class,tier,sector,currency
+SPY,SPDR S&P 500 ETF,US,INDEX_ETF,etf,swing,Broad Market,USD
+QQQ,Invesco QQQ Trust,US,INDEX_ETF,etf,swing,Broad Market,USD
+IWM,iShares Russell 2000 ETF,US,INDEX_ETF,etf,swing,Broad Market,USD
+DIA,SPDR Dow Jones Industrial Average ETF,US,INDEX_ETF,etf,swing,Broad Market,USD
+VTI,Vanguard Total Stock Market ETF,US,INDEX_ETF,etf,swing,Broad Market,USD
+XLK,Technology Select Sector SPDR,US,SECTOR_ETF,etf,swing,Technology,USD
+XLF,Financial Select Sector SPDR,US,SECTOR_ETF,etf,swing,Financials,USD
+XLE,Energy Select Sector SPDR,US,SECTOR_ETF,etf,swing,Energy,USD
+XLV,Health Care Select Sector SPDR,US,SECTOR_ETF,etf,swing,Health Care,USD
+XLI,Industrial Select Sector SPDR,US,SECTOR_ETF,etf,swing,Industrials,USD
+XLY,Consumer Discretionary Select Sector SPDR,US,SECTOR_ETF,etf,swing,Consumer Discretionary,USD
+XLP,Consumer Staples Select Sector SPDR,US,SECTOR_ETF,etf,swing,Consumer Staples,USD
+XLU,Utilities Select Sector SPDR,US,SECTOR_ETF,etf,swing,Utilities,USD
+XLB,Materials Select Sector SPDR,US,SECTOR_ETF,etf,swing,Materials,USD
+XLRE,Real Estate Select Sector SPDR,US,SECTOR_ETF,etf,swing,Real Estate,USD
+SMH,VanEck Semiconductor ETF,US,THEMATIC_ETF,etf,swing,Technology,USD
+XBI,SPDR S&P Biotech ETF,US,THEMATIC_ETF,etf,swing,Health Care,USD
+KRE,SPDR S&P Regional Banking ETF,US,THEMATIC_ETF,etf,swing,Financials,USD
+XRT,SPDR S&P Retail ETF,US,THEMATIC_ETF,etf,swing,Consumer Discretionary,USD
+IBB,iShares Biotechnology ETF,US,THEMATIC_ETF,etf,swing,Health Care,USD
+GLD,SPDR Gold Shares,US,COMMODITY_ETF,etf,swing,Commodities,USD
+SLV,iShares Silver Trust,US,COMMODITY_ETF,etf,swing,Commodities,USD
+USO,United States Oil Fund,US,COMMODITY_ETF,etf,swing,Commodities,USD
+TLT,iShares 20+ Year Treasury Bond ETF,US,BOND_ETF,etf,swing,Treasuries,USD
+IEF,iShares 7-10 Year Treasury Bond ETF,US,BOND_ETF,etf,swing,Treasuries,USD
+HYG,iShares iBoxx High Yield Corporate Bond ETF,US,BOND_ETF,etf,swing,Credit,USD
+LQD,iShares iBoxx Investment Grade Corporate Bond ETF,US,BOND_ETF,etf,swing,Credit,USD
+AAPL,Apple Inc,US,S&P100,equity,swing,Technology,USD
+MSFT,Microsoft Corp,US,S&P100,equity,swing,Technology,USD
+NVDA,NVIDIA Corp,US,S&P100,equity,swing,Technology,USD
+AMZN,Amazon.com Inc,US,S&P100,equity,swing,Consumer Discretionary,USD
+GOOGL,Alphabet Inc Class A,US,S&P100,equity,swing,Communication Services,USD
+META,Meta Platforms Inc,US,S&P100,equity,swing,Communication Services,USD
+TSLA,Tesla Inc,US,S&P100,equity,swing,Consumer Discretionary,USD
+AVGO,Broadcom Inc,US,S&P100,equity,swing,Technology,USD
+AMD,Advanced Micro Devices Inc,US,S&P100,equity,swing,Technology,USD
+NFLX,Netflix Inc,US,S&P100,equity,swing,Communication Services,USD
+CRM,Salesforce Inc,US,S&P100,equity,swing,Technology,USD
+ORCL,Oracle Corp,US,S&P100,equity,swing,Technology,USD
+ADBE,Adobe Inc,US,S&P100,equity,swing,Technology,USD
+QCOM,Qualcomm Inc,US,S&P100,equity,swing,Technology,USD
+TXN,Texas Instruments Inc,US,S&P100,equity,swing,Technology,USD
+MU,Micron Technology Inc,US,S&P100,equity,swing,Technology,USD
+JPM,JPMorgan Chase & Co,US,S&P100,equity,swing,Financials,USD
+BAC,Bank of America Corp,US,S&P100,equity,swing,Financials,USD
+GS,Goldman Sachs Group Inc,US,S&P100,equity,swing,Financials,USD
+MS,Morgan Stanley,US,S&P100,equity,swing,Financials,USD
+V,Visa Inc,US,S&P100,equity,swing,Financials,USD
+MA,Mastercard Inc,US,S&P100,equity,swing,Financials,USD
+XOM,Exxon Mobil Corp,US,S&P100,equity,swing,Energy,USD
+CVX,Chevron Corp,US,S&P100,equity,swing,Energy,USD
+COP,ConocoPhillips,US,S&P100,equity,swing,Energy,USD
+JNJ,Johnson & Johnson,US,S&P100,equity,swing,Health Care,USD
+UNH,UnitedHealth Group Inc,US,S&P100,equity,swing,Health Care,USD
+LLY,Eli Lilly & Co,US,S&P100,equity,swing,Health Care,USD
+PFE,Pfizer Inc,US,S&P100,equity,swing,Health Care,USD
+MRK,Merck & Co Inc,US,S&P100,equity,swing,Health Care,USD
+ABBV,AbbVie Inc,US,S&P100,equity,swing,Health Care,USD
+CAT,Caterpillar Inc,US,S&P100,equity,swing,Industrials,USD
+DE,Deere & Co,US,S&P100,equity,swing,Industrials,USD
+GE,GE Aerospace,US,S&P100,equity,swing,Industrials,USD
+BA,Boeing Co,US,S&P100,equity,swing,Industrials,USD
+HON,Honeywell International Inc,US,S&P100,equity,swing,Industrials,USD
+UPS,United Parcel Service Inc,US,S&P100,equity,swing,Industrials,USD
+WMT,Walmart Inc,US,S&P100,equity,swing,Consumer Staples,USD
+COST,Costco Wholesale Corp,US,S&P100,equity,swing,Consumer Staples,USD
+PG,Procter & Gamble Co,US,S&P100,equity,swing,Consumer Staples,USD
+KO,Coca-Cola Co,US,S&P100,equity,swing,Consumer Staples,USD
+PEP,PepsiCo Inc,US,S&P100,equity,swing,Consumer Staples,USD
+HD,Home Depot Inc,US,S&P100,equity,swing,Consumer Discretionary,USD
+MCD,McDonald's Corp,US,S&P100,equity,swing,Consumer Discretionary,USD
+NKE,Nike Inc,US,S&P100,equity,swing,Consumer Discretionary,USD
+SBUX,Starbucks Corp,US,S&P100,equity,swing,Consumer Discretionary,USD
+DIS,Walt Disney Co,US,S&P100,equity,swing,Communication Services,USD
+VZ,Verizon Communications Inc,US,S&P100,equity,swing,Communication Services,USD
+T,AT&T Inc,US,S&P100,equity,swing,Communication Services,USD
+LIN,Linde plc,US,S&P100,equity,swing,Materials,USD
+SH,ProShares Short S&P500,US,INVERSE_ETF,etf,swing,Broad Market,USD
+SDS,ProShares UltraShort S&P500,US,INVERSE_ETF,etf,swing,Broad Market,USD
+PSQ,ProShares Short QQQ,US,INVERSE_ETF,etf,swing,Broad Market,USD
+SQQQ,ProShares UltraPro Short QQQ,US,INVERSE_ETF,etf,swing,Broad Market,USD
+RWM,ProShares Short Russell2000,US,INVERSE_ETF,etf,swing,Broad Market,USD
+DOG,ProShares Short Dow30,US,INVERSE_ETF,etf,swing,Broad Market,USD
+TBF,ProShares Short 20+ Year Treasury,US,INVERSE_ETF,etf,swing,Treasuries,USD
+GLL,ProShares UltraShort Gold,US,INVERSE_ETF,etf,swing,Commodities,USD
+ERY,Direxion Daily Energy Bear 2X,US,INVERSE_ETF,etf,swing,Energy,USD

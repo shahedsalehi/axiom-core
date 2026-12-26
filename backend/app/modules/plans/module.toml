@@ -1,0 +1,8 @@
+# Declarative metadata for the trade-plans module (wave W7-B).
+# Parsed by app.core.modules.load_manifest; scanned data-only by
+# ModuleRegistry.discover() (which never imports this package's code).
+name = "plans"
+version = "0.1.0"
+description = "Trade-plan endpoints: list, get, diff, calibration, evidence, validate, simulate, outcomes, evaluate, delete"
+prefix = "/api"
+permissions = []

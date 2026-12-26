@@ -1,0 +1,8 @@
+# Declarative metadata for the backtests module (wave W2-D).
+# Parsed by app.core.modules.load_manifest; scanned data-only by
+# ModuleRegistry.discover() (which never imports this package's code).
+name = "backtests"
+version = "0.1.0"
+description = "Backtest, robustness analytics, screener and comparison endpoints"
+prefix = "/api"
+permissions = []

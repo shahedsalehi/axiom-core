@@ -1,0 +1,7 @@
+{
+  "slug": "strategy_momentum",
+  "version": "1.0.0",
+  "description": "Trend-following SMA momentum: long when close > fast SMA > slow SMA, exit on fast-below-slow cross-down.",
+  "entrypoint": "momentum:MomentumStrategyPlugin",
+  "permissions": ["market_data.read", "events.subscribe", "backtest.run"]
+}

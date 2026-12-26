@@ -1,0 +1,8 @@
+# Declarative metadata for the jobs module (P2).
+# Parsed by app.core.modules.load_manifest; scanned data-only by
+# ModuleRegistry.discover() (which never imports this package's code).
+name = "jobs"
+version = "0.1.0"
+description = "Scheduled work: cron/interval/one-shot jobs with an append-only run history"
+prefix = "/api"
+permissions = []

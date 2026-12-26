@@ -1,0 +1,8 @@
+{
+  "slug": "hello_notifier",
+  "version": "0.1.0",
+  "description": "Waves hello when a morning brief completes; answers the 'ping' command.",
+  "entrypoint": "hello:HelloNotifier",
+  "permissions": ["events.subscribe"],
+  "axiom_min_version": "0.1.0"
+}

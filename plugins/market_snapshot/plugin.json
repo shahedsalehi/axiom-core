@@ -1,0 +1,8 @@
+{
+  "slug": "market_snapshot",
+  "version": "1.0.0",
+  "description": "Market journal + on-demand quote snapshots for configured symbols",
+  "entrypoint": "snapshot:MarketSnapshotPlugin",
+  "permissions": ["events.subscribe", "files.write", "market_data.read"],
+  "tier": "optional"
+}

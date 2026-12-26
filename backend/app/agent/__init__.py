@@ -1,0 +1,1 @@
+"""Agent: LLM-driven quantitative research for the Axiom Trading Desk."""

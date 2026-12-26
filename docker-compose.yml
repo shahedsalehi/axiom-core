@@ -1,0 +1,68 @@
+# Axiom Trading Desk, two containers: the API and the static UI.
+#
+#   docker compose up -d --build
+#   open http://127.0.0.1:5173
+#
+# The data is the SAME data the app uses when you run it directly: `data_cache/` in this
+# repository is bind-mounted into the backend. There is no hidden Docker volume to find, a
+# backup of the folder backs up everything, and switching between Docker and a native run
+# does not fork your history.
+#
+# Auth defaults on. Build the backend image before creating the first account
+# (see README → Quickstart). The first account is the administrator.
+#
+# A trading desk with real money and a phone-approval webhook must not run auth-off on a LAN.
+# The Telegram webhook (`/api/notify/telegram/webhook`) needs its own secret
+# (`telegram_webhook_secret`) regardless of auth.
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        AXIOM_UID: ${AXIOM_UID:-1000}
+        AXIOM_GID: ${AXIOM_GID:-1000}
+    environment:
+      # A demo install by default: the mock provider needs no key and exercises the whole
+      # pipeline. Configure a real provider in Settings once, and it persists here.
+      - AXIOM_DATABASE_URL=sqlite:////app/data_cache/axiom.db
+      - AXIOM_AUTH_ENABLED=${AXIOM_AUTH_ENABLED:-1}
+      - AXIOM_SEED_DEMO=${AXIOM_SEED_DEMO:-1}
+      - AXIOM_CORS_ORIGINS=http://127.0.0.1:${AXIOM_WEB_PORT:-5173},http://localhost:${AXIOM_WEB_PORT:-5173},${AXIOM_CORS_ORIGINS:-}
+      - AXIOM_LOG_RING=1
+      # The provider/model config lives with the rest of the data, so a provider set in the
+      # UI survives a rebuild. Deliberately NOT backend/data_cache/agent/config.json: that
+      # file points at 127.0.0.1 for a native run, which inside a container is the container.
+      - AXIOM_AGENT_CONFIG=/app/data_cache/agent/config.json
+      - SEC_EDGAR_USER_AGENT=${SEC_EDGAR_USER_AGENT:-}
+      # WAL keeps its shared-memory file open; over a Docker Desktop bind mount that is the
+      # combination SQLite warns about. The rollback journal is safe there, and the app is
+      # single-process, so the cost is negligible.
+      - AXIOM_SQLITE_JOURNAL=DELETE
+      # Point this at a registry index to use the Marketplace sync.
+      # - AXIOM_PLUGIN_REGISTRY_URL=https://example.com/axiom-registry.json
+    volumes:
+      # Everything transactional: the SQLite database, audit mirror, exports, config,
+      # the user skill library (data_cache/skills) and the container's provider config.
+      - ./data_cache:/app/data_cache
+      # The data fetcher writes Parquet into these two cache directories. Mount them
+      # separately from backend/data_cache, which may contain native provider settings.
+      - ./backend/data_cache/raw:/app/backend/data_cache/raw
+      - ./backend/data_cache/intraday:/app/backend/data_cache/intraday
+      # Plugin packages are code. Mounting the directory lets you review a plugin on the
+      # host before enabling it; it is not required.
+      - ./plugins:/app/plugins
+    ports:
+      - "127.0.0.1:${AXIOM_API_PORT:-8000}:8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:${AXIOM_WEB_PORT:-5173}:80"
+    restart: unless-stopped

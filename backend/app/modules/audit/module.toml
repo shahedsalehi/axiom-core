@@ -1,0 +1,8 @@
+# Declarative metadata for the audit & tracing module (features #91/#92/#94).
+# Parsed by app.core.modules.load_manifest; scanned data-only by
+# ModuleRegistry.discover() (which never imports this package's code).
+name = "audit"
+version = "0.1.0"
+description = "Audit ledger: LLM calls, outbound API calls, decisions, export provenance"
+prefix = "/api"
+permissions = []

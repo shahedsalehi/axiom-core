@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "slug": "axiom_workflows",
+  "version": "1.0.0",
+  "description": "Optional multi-agent debate panel and DAG workflow orchestrator plugin.",
+  "entrypoint": "axiom_workflows:AxiomWorkflowsPlugin",
+  "tier": "optional",
+  "license": "MIT",
+  "permissions": ["events.subscribe", "events.publish", "routes.mount", "ui.panel", "agent.tools"],
+  "tools": [
+    {
+      "name": "workflows_ext_summary",
+      "description": "Summarize configured multi-agent debate panels and DAG workflow templates.",
+      "command": "summary",
+      "parameters": {"type": "object", "properties": {}},
+      "mutates": false,
+      "mcp_export": false
+    }
+  ],
+  "ui": {
+    "label": "Workflows & Panels",
+    "icon": "git-branch",
+    "views": [{"id": "main", "title": "Workflows", "data_endpoint": "GET /summary"}],
+    "links": [
+      {"label": "Debate Panel", "href": "/panel"},
+      {"label": "DAG Workflows", "href": "/dag"},
+      {"label": "Ideas", "href": "/ideas"}
+    ]
+  }
+}

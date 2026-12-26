@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a reproducible Axiom Core problem
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the repository's private security reporting channel for vulnerabilities.
+        Keep credentials, broker records and private research out of this report.
+  - type: input
+    id: revision
+    attributes:
+      label: Axiom version or commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and install method
+      placeholder: Windows with Docker Desktop
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Use synthetic inputs where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+    validations:
+      required: true

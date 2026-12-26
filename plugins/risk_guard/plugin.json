@@ -1,0 +1,8 @@
+{
+  "slug": "risk_guard",
+  "version": "1.0.0",
+  "description": "Post-fill risk guard: position limits, daily loss cap, concentration checks",
+  "entrypoint": "guard:RiskGuardPlugin",
+  "permissions": ["events.subscribe", "events.publish", "files.write"],
+  "tier": "core"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "slug": "axiom_journal",
+  "version": "1.0.0",
+  "description": "Optional trade journal & research memos plugin backed by namespaced SQLite KV.",
+  "entrypoint": "axiom_journal:AxiomJournalPlugin",
+  "tier": "optional",
+  "license": "MIT",
+  "permissions": ["files.write", "events.subscribe", "routes.mount", "ui.panel", "agent.tools"],
+  "tools": [
+    {
+      "name": "journal_ext_list",
+      "description": "List saved personal trade journal entries.",
+      "command": "list_entries",
+      "parameters": {"type": "object", "properties": {}},
+      "mutates": false,
+      "mcp_export": false
+    }
+  ],
+  "ui": {
+    "label": "Journal & Memos",
+    "icon": "book-open",
+    "views": [{"id": "main", "title": "Journal", "data_endpoint": "GET /entries"}],
+    "links": [
+      {"label": "Journal", "href": "/journal"},
+      {"label": "Memos", "href": "/memos"}
+    ]
+  }
+}

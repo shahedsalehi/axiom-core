@@ -1,0 +1,8 @@
+# Declarative metadata for the broker-alpaca module (wave W7-A).
+# Parsed by app.core.modules.load_manifest; scanned data-only by
+# ModuleRegistry.discover() (which never imports this package's code).
+name = "alpaca"
+version = "0.1.0"
+description = "Alpaca broker endpoints: config, status, account, positions, orders, clock, quotes, plan execution"
+prefix = "/api"
+permissions = []

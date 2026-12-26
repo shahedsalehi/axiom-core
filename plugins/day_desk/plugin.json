@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "slug": "day_desk",
+  "version": "1.0.0",
+  "description": "Experimental example: fail-closed intraday simulator & PDT risk check (refuses unverified live account snapshots).",
+  "entrypoint": "day_desk:DayDeskPlugin",
+  "tier": "experimental",
+  "license": "MIT",
+  "permissions": ["routes.mount", "ui.panel"],
+  "ui": {
+    "label": "Day Desk (Simulator)",
+    "icon": "gauge",
+    "views": [{"id": "main", "title": "Intraday Simulator", "data_endpoint": "GET /status"}]
+  }
+}

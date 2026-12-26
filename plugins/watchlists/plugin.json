@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "slug": "watchlists",
+  "version": "1.0.0",
+  "description": "Reference CRUD plugin: namespaced SQLite KV watchlists, dynamic routes, declarative UI, and MCP-ready read tool.",
+  "entrypoint": "watchlists:WatchlistsPlugin",
+  "tier": "reference",
+  "license": "MIT",
+  "permissions": ["files.write", "routes.mount", "ui.panel", "agent.tools"],
+  "tools": [
+    {
+      "name": "watchlists_ext_list",
+      "description": "List saved research watchlists and their ticker symbols.",
+      "command": "list_watchlists",
+      "parameters": {"type": "object", "properties": {}},
+      "mutates": false,
+      "mcp_export": true
+    },
+    {
+      "name": "watchlists_ext_add",
+      "description": "Create or replace a named research watchlist with ticker symbols.",
+      "command": "save_watchlist",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "symbols": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["name", "symbols"]
+      },
+      "mutates": true,
+      "mcp_export": false
+    }
+  ],
+  "ui": {
+    "label": "Watchlists",
+    "icon": "list",
+    "views": [{"id": "main", "title": "Watchlists", "data_endpoint": "GET /lists"}],
+    "links": [
+      {"label": "Watchlists", "href": "/watchlists"}
+    ]
+  }
+}

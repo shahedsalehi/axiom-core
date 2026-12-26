@@ -1,0 +1,261 @@
+/* ============================================================================
+   Axiom design system
+   ----------------------------------------------------------------------------
+   One file owns the tokens. Everything else — components, charts, pages — reads
+   from these, so a colour or radius is changed HERE and nowhere else.
+
+   Conventions worth knowing before you edit:
+
+   * The app is DARK by default. `class="dark"` is set on <html> before first
+     paint (see app.html), which is the INVERSE of shadcn-svelte's own default,
+     so the dark values live in `.dark` and the light values in `:root`.
+   * `--primary` is the brand blue. It was called `--accent` in the old
+     stylesheet, and shadcn ALSO has an `--accent` — but theirs means "subtle
+     hover surface", not "brand colour". Mapping the brand colour to shadcn's
+     `--accent` would silently break every button, so it maps to `--primary`.
+   * Domain tokens (`--gain`, `--loss`, `--warn`, `--info`, `--chart-*`) are
+     ours, not shadcn's. They exist so financial semantics are systematic
+     instead of hardcoded hex, and so charts follow light/dark automatically.
+     Colours here are the SAME values the old stylesheet used, so nothing
+     changed visually — only the mechanism did.
+   ========================================================================== */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* shadcn components use `dark:` variants; they resolve against this variant. */
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------- light -- */
+
+:root {
+	--radius: 0.625rem;
+
+	/* surfaces */
+	--background: #eef1f6;
+	--foreground: #1c2430;
+	--card: #ffffff;
+	--card-foreground: #1c2430;
+	--popover: #ffffff;
+	--popover-foreground: #1c2430;
+
+	/* brand */
+	--primary: #3b82f6;
+	--primary-foreground: #ffffff;
+	--secondary: #f4f6fa;
+	--secondary-foreground: #1c2430;
+	--muted: #f4f6fa;
+	--muted-foreground: #5b6a7c;
+	--accent: #e7ecf3; /* subtle hover surface, deliberately NOT the brand blue */
+	--accent-foreground: #1c2430;
+	--destructive: #dc2626;
+	--border: #d6dde6;
+	--input: #c4cdd9;
+	--ring: #3b82f6;
+
+	/* market semantics. Green/red/cyan are darkened from their dark-mode
+	   values on purpose: the old light theme inherited the dark palette and
+	   gain/loss text was hard to read on white. Amber and purple were already
+	   darkened by the old theme, so this only finishes that job. */
+	--gain: #16a34a;
+	--gain-foreground: #ffffff;
+	--loss: #dc2626;
+	--loss-foreground: #ffffff;
+	--warn: #b45309;
+	--info: #0891b2;
+
+	/* chart series + chrome. These replace the hex values that used to be
+	   pinned in AGENTS.md, so charts now follow the theme. */
+	--chart-1: #3b82f6;
+	--chart-2: #7c5cd6;
+	--chart-3: #0891b2;
+	--chart-4: #16a34a;
+	--chart-5: #b45309;
+	--chart-6: #dc2626;
+	--chart-grid: #d6dde6;
+	--chart-axis: #5b6a7c;
+	--chart-tooltip: #ffffff;
+	--chart-tooltip-border: #c4cdd9;
+	--chart-tooltip-foreground: #1c2430;
+
+	/* app shell */
+	--sidebar: #ffffff;
+	--sidebar-foreground: #1c2430;
+	--sidebar-primary: #3b82f6;
+	--sidebar-primary-foreground: #ffffff;
+	--sidebar-accent: #f4f6fa;
+	--sidebar-accent-foreground: #1c2430;
+	--sidebar-border: #d6dde6;
+	--sidebar-ring: #3b82f6;
+}
+
+/* -------------------------------------------------------------------- dark -- */
+
+.dark {
+	--background: #0a0e14; /* was --bg */
+	--foreground: #dbe4ee; /* was --text */
+	--card: #121923; /* was --panel */
+	--card-foreground: #dbe4ee;
+	--popover: #10161f; /* was --bg-2 */
+	--popover-foreground: #dbe4ee;
+
+	--primary: #3b82f6; /* was --accent */
+	--primary-foreground: #ffffff;
+	--secondary: #161e29; /* was --bg-3 */
+	--secondary-foreground: #dbe4ee;
+	--muted: #161e29;
+	--muted-foreground: #7f8ea3; /* was --muted */
+	--accent: #1b2634; /* hover: lifted slightly from --bg-3 */
+	--accent-foreground: #dbe4ee;
+	--destructive: #ef4444; /* was --red */
+	--border: #22303f; /* was --border */
+	--input: #2c3d50; /* was --border-2 */
+	--ring: #3b82f6;
+
+	--gain: #22c55e; /* was --green */
+	--gain-foreground: #04140a;
+	--loss: #ef4444;
+	--loss-foreground: #ffffff;
+	--warn: #f59e0b; /* was --amber */
+	--info: #22d3ee; /* was --cyan */
+
+	--chart-1: #3b82f6; /* was --accent */
+	--chart-2: #a78bfa; /* was --purple */
+	--chart-3: #22d3ee; /* was --cyan */
+	--chart-4: #22c55e; /* was --green */
+	--chart-5: #f59e0b; /* was --amber */
+	--chart-6: #ef4444; /* was --red */
+	--chart-grid: #22303f;
+	--chart-axis: #7f8ea3;
+	--chart-tooltip: #10161f;
+	--chart-tooltip-border: #2c3d50;
+	--chart-tooltip-foreground: #dbe4ee;
+
+	--sidebar: #10161f;
+	--sidebar-foreground: #dbe4ee;
+	--sidebar-primary: #3b82f6;
+	--sidebar-primary-foreground: #ffffff;
+	--sidebar-accent: #161e29;
+	--sidebar-accent-foreground: #dbe4ee;
+	--sidebar-border: #22303f;
+	--sidebar-ring: #3b82f6;
+}
+
+/* --------------------------------------------------------- tailwind theme --- */
+
+/* Maps the CSS variables above onto real Tailwind utilities, so `bg-card`,
+   `text-muted-foreground`, `border-border`, `bg-gain`, `text-loss` etc. all
+   exist. Adding a token above without adding it here means no utility for it. */
+@theme inline {
+	--font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+
+	--color-gain: var(--gain);
+	--color-gain-foreground: var(--gain-foreground);
+	--color-loss: var(--loss);
+	--color-loss-foreground: var(--loss-foreground);
+	--color-warn: var(--warn);
+	--color-info: var(--info);
+
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--color-chart-6: var(--chart-6);
+	--color-chart-grid: var(--chart-grid);
+	--color-chart-axis: var(--chart-axis);
+	--color-chart-tooltip: var(--chart-tooltip);
+	--color-chart-tooltip-border: var(--chart-tooltip-border);
+	--color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ------------------------------------------------------------------- base -- */
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+	}
+
+	/* Tabular figures for anything numeric: prices, percentages, tables. Stops
+	   columns of numbers from jittering as values change — worth having on a
+	   trading dashboard, and cheap. Opt in with `.tnum`. */
+	.tnum {
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: 'tnum';
+	}
+}
+
+/* ------------------------------------------------------------------ native -- */
+
+/* The legacy stylesheet hand-styled WebKit scrollbars in 9 rules. `color-scheme`
+   does the same job natively and also fixes form controls, focus rings and the
+   caret, in both themes -- and it works in Firefox, which the old rules never
+   did. Set per theme so the scrollbars follow the toggle. */
+:root {
+	color-scheme: light;
+}
+.dark {
+	color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ motion -- */
+
+/* Honour the OS "reduce motion" setting. tw-animate-css (the shadcn enter/exit
+   animations), the sidebar's width/position transitions and every `transition-*`
+   utility all move things; for a motion-sensitive user that is at best noise and
+   at worst nausea. Durations collapse to ~0 rather than `animation: none`, so a
+   state change still paints immediately instead of waiting for an exit frame.
+   Charts are canvas, not CSS: `Chart.svelte` reads the same media query and turns
+   ECharts' own animation off. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

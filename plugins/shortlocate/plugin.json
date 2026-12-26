@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "slug": "shortlocate",
+  "version": "1.0.0",
+  "description": "Experimental example: volatility-bucket borrow fee heuristic (NOT a live prime-broker locate desk).",
+  "entrypoint": "shortlocate:ShortLocatePlugin",
+  "tier": "experimental",
+  "license": "MIT",
+  "permissions": ["routes.mount", "ui.panel", "market_data.read", "agent.tools"],
+  "tools": [
+    {
+      "name": "shortlocate_ext_estimate",
+      "description": "Heuristic realized-vol borrow fee bucket estimate (uncalibrated; default swing policy forbids short selling).",
+      "command": "estimate_fee",
+      "parameters": {"type": "object", "properties": {"symbol": {"type": "string"}}, "required": ["symbol"]},
+      "mutates": false,
+      "mcp_export": false,
+      "evidence": {"kind": "simulation", "unit": "bps", "calibrated": false}
+    }
+  ],
+  "ui": {
+    "label": "Short Locate (Heuristic)",
+    "icon": "trending-down",
+    "views": [{"id": "main", "title": "Borrow Fee Heuristic", "data_endpoint": "GET /estimate"}]
+  }
+}

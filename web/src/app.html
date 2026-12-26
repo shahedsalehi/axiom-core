@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<script>
+			// Theme before first paint. Both the mode and the base colour are
+			// applied HERE rather than on mount, so the page never flashes the
+			// wrong palette. Storage keys and the class/attribute names must stay
+			// in sync with the theme picker — that is the only other place that
+			// touches them.
+			try {
+				var stored = localStorage.getItem('axiom-theme') || 'dark';
+				var dark =
+					stored === 'dark' ||
+					(stored === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+				document.documentElement.classList.toggle('dark', dark);
+				var base = localStorage.getItem('axiom-base');
+				if (base) document.documentElement.setAttribute('data-base', base);
+			} catch (e) {
+				/* private mode / storage disabled: keep the dark default */
+			}
+		</script>
+		<meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<title>Axiom Research Desk</title>
+		<meta name="description" content="Institutional-grade trading strategy backtesting platform" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<link rel="icon" href="/icons/icon-192.png" />
+		<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+		<script>
+			window.addEventListener('load', function () {
+				if ('serviceWorker' in navigator) {
+					try {
+						navigator.serviceWorker.register('/sw.js').catch(function (err) {
+							console.warn('SW registration failed', err);
+						});
+					} catch (err) {
+						console.warn('SW registration error', err);
+					}
+				}
+			});
+		</script>
+	</body>
+</html>

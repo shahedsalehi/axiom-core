@@ -1,0 +1,82 @@
+name: Core verification
+
+"on":
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Core checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install Core and verification dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Install frontend dependencies
+        run: npm --prefix web ci
+      - name: Run verification gate
+        run: python tools/verify.py
+      - name: Lint the research walkthrough
+        run: python -m ruff check tools/reproduce-swing-example.py tools/verify_ui.py
+      - name: Run the research walkthrough
+        run: python tools/reproduce-swing-example.py
+
+  compose-smoke:
+    name: Linux Compose and browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      COMPOSE_PROJECT_NAME: axiom-core-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Prepare Linux bind mounts
+        run: |
+          mkdir -p data_cache backend/data_cache/raw backend/data_cache/intraday
+          echo "AXIOM_UID=$(id -u)" >> "$GITHUB_ENV"
+          echo "AXIOM_GID=$(id -g)" >> "$GITHUB_ENV"
+      - name: Build and start Core
+        run: docker compose up -d --build --wait --wait-timeout 90
+      - name: Check the installed backend and runtime directories
+        run: |
+          docker compose exec -T backend python -m pip check
+          docker compose exec -T backend python -c 'import os; assert os.getuid() != 0; assert all(os.access(path, os.W_OK) for path in ("/app/data_cache", "/app/backend/data_cache/raw", "/app/backend/data_cache/intraday"))'
+      - name: Install browser verification dependencies
+        run: |
+          python -m pip install -e . "playwright==1.66.0"
+          python -m playwright install --with-deps chromium
+      - name: Verify the desk from first login
+        run: |
+          AXIOM_UI_TEST_PASSWORD="$(openssl rand -hex 24)"
+          export AXIOM_UI_TEST_PASSWORD
+          echo "::add-mask::$AXIOM_UI_TEST_PASSWORD"
+          docker compose exec -T backend python -m app.core.create_user core-smoke --must-change --password "$AXIOM_UI_TEST_PASSWORD"
+          python tools/verify_ui.py --username core-smoke
+      - name: Capture Compose logs on failure
+        if: failure()
+        run: docker compose logs --tail 60
+      - name: Stop the rehearsal
+        if: always()
+        run: docker compose down

@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "slug": "unusual",
+  "version": "1.0.0",
+  "description": "Experimental example: local OHLCV volume & range anomaly scanner (NOT institutional options sweep tape).",
+  "entrypoint": "unusual:UnusualPlugin",
+  "tier": "experimental",
+  "license": "MIT",
+  "permissions": ["jobs.register", "routes.mount", "ui.panel", "market_data.read"],
+  "ui": {
+    "label": "Volume Anomalies",
+    "icon": "activity",
+    "views": [{"id": "main", "title": "OHLCV Anomalies", "data_endpoint": "GET /status"}]
+  }
+}

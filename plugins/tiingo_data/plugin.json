@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "slug": "tiingo_data",
+  "version": "1.0.0",
+  "description": "Reference market-data provider plugin using Tiingo EOD daily bars, IEX live intraday quotes, and optional Tiingo News. Falls back cleanly to yfinance when unconfigured or for unsupported symbols.",
+  "entrypoint": "tiingo_data:TiingoDataPlugin",
+  "tier": "reference",
+  "license": "MIT",
+  "permissions": ["data.provider", "http.outbound", "routes.mount", "ui.panel", "agent.tools"],
+  "allowed_hosts": ["api.tiingo.com"],
+  "settings_schema": {
+    "api_key": {
+      "type": "string",
+      "secret": true,
+      "label": "Tiingo API Token",
+      "description": "Free Starter or Commercial token from tiingo.com (falls back to TIINGO_API_KEY env var)."
+    },
+    "use_iex_quotes": {
+      "type": "boolean",
+      "default": true,
+      "label": "Use Tiingo IEX for live intraday quotes",
+      "description": "Serves regular-hours US intraday quotes from Tiingo IEX (large-cap prices track closely; volume is IEX-only)."
+    },
+    "use_news": {
+      "type": "boolean",
+      "default": false,
+      "label": "Include Tiingo News",
+      "description": "Enable only if your Tiingo plan includes the News API endpoint."
+    }
+  },
+  "tools": [
+    {
+      "name": "tiingo_quote",
+      "description": "Fetch a live intraday US equity quote from Tiingo IEX.",
+      "command": "quote",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {"type": "string"}
+        },
+        "required": ["symbol"]
+      },
+      "mutates": false,
+      "mcp_export": true
+    }
+  ],
+  "ui": {
+    "label": "Tiingo Data",
+    "icon": "database",
+    "views": [
+      {"id": "main", "title": "Tiingo Market Data", "data_endpoint": "GET /status"}
+    ]
+  }
+}

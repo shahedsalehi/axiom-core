@@ -1,0 +1,68 @@
+# P1-3 Hybrid RAG eval set (Pat-style, lightweight — not the P1-5 benchmark slice).
+#
+# 50 queries across 4 families: oil_shock, fed_pivot, sector_rotation,
+# symbol_specific. Each entry pairs a natural query with a paraphrase probe:
+# a good hybrid ranker surfaces the paraphrased doc ABOVE a keyword-stuffed
+# irrelevant doc, where pure trigram cannot.
+#
+# Manual use: pick a query, seed two learnings (paraphrase + keyword-stuffed),
+# then GET /api/agent/rag?q=<query>&explain=1 with AXIOM_RAG_MODE=hybrid vs
+# trigram and compare the order. Automated coverage for the core assertion
+# lives in backend/tests/test_rag.py (hybrid flip + fallback + budget).
+#
+# Fields: id, category, query, symbols, paraphrase (relevant doc probe),
+#         stuffed (keyword-stuffed irrelevant doc probe).
+
+- {id: oil-01, category: oil_shock, query: "oil shock energy markets airlines impact", symbols: [XLE, JETS], paraphrase: "crude supply disruption rattles energy markets and airlines with higher fuel costs", stuffed: "oil shock oil shock oil shock markets today"}
+- {id: oil-02, category: oil_shock, query: "crude supply disruption gasoline prices", symbols: [XLE, UGA], paraphrase: "petroleum output cut lifts pump prices as inventories draw", stuffed: "crude crude crude supply prices market news"}
+- {id: oil-03, category: oil_shock, query: "OPEC production cut oil spike", symbols: [USO, XLE], paraphrase: "petroleum cartel trims output and crude surges on tight supply", stuffed: "OPEC OPEC OPEC production oil market update"}
+- {id: oil-04, category: oil_shock, query: "Middle East turmoil crude volatility", symbols: [USO, GLD], paraphrase: "Gulf supply jolt sends petroleum into wild swings", stuffed: "Middle East Middle East crude oil news headlines"}
+- {id: oil-05, category: oil_shock, query: "gasoline inventory draw summer driving", symbols: [UGA, XLE], paraphrase: "fuel stockpiles shrink into peak travel demand and pump prices climb", stuffed: "gasoline gasoline inventory driving summer market"}
+- {id: oil-06, category: oil_shock, query: "shale output slowdown rig count", symbols: [XOP, XLE], paraphrase: "tight oil production growth stalls as drilling activity fades", stuffed: "shale shale output rig count oil update"}
+- {id: oil-07, category: oil_shock, query: "diesel shortage freight costs", symbols: [IYT, XLE], paraphrase: "distillate supply squeeze raises trucking fuel bills", stuffed: "diesel diesel freight costs market news"}
+- {id: oil-08, category: oil_shock, query: "SPR release crude price relief", symbols: [USO], paraphrase: "emergency petroleum reserve draw cools the crude spike", stuffed: "SPR SPR crude price release news"}
+- {id: oil-09, category: oil_shock, query: "refinery outage crack spreads", symbols: [CRAK, XLE], paraphrase: "plant shutdown tightens fuel supply and refining margins jump", stuffed: "refinery refinery outage crack market"}
+- {id: oil-10, category: oil_shock, query: "oil demand slowdown China imports", symbols: [USO, FXI], paraphrase: "weak petroleum buying from Asia drags crude lower on soft demand", stuffed: "oil oil demand China imports market"}
+- {id: oil-11, category: oil_shock, query: "natural gas spike heating bills", symbols: [UNG, XLE], paraphrase: "gas supply surge lifts power and heating costs into winter", stuffed: "natural gas gas spike heating market news"}
+- {id: oil-12, category: oil_shock, query: "tanker rates supply chain disruption", symbols: [IYT, XLE], paraphrase: "shipping turmoil strands crude cargoes and freight rates jump", stuffed: "tanker tanker rates supply chain update"}
+
+- {id: fed-01, category: fed_pivot, query: "Fed pivot rate cuts bonds rally", symbols: [TLT, SPY], paraphrase: "federal reserve easing cycle lifts treasuries as yields fall", stuffed: "Fed Fed pivot rate cuts bonds market"}
+- {id: fed-02, category: fed_pivot, query: "FOMC dovish shift Powell press conference", symbols: [SPY, TLT], paraphrase: "central bank signals easing and the chair leans dovish on policy", stuffed: "FOMC FOMC dovish Powell press market"}
+- {id: fed-03, category: fed_pivot, query: "rate hike pause inflation cooling", symbols: [TLT, QQQ], paraphrase: "tightening halt as price growth slows toward target", stuffed: "rate rate hike pause inflation market"}
+- {id: fed-04, category: fed_pivot, query: "dot plot lower terminal rate", symbols: [TLT, SPY], paraphrase: "policymakers pencil in a shallower peak for borrowing costs", stuffed: "dot plot plot terminal rate market"}
+- {id: fed-05, category: fed_pivot, query: "CPI surprise disinflation trend", symbols: [SPY, TLT], paraphrase: "consumer prices cool faster than feared and easing bets build", stuffed: "CPI CPI surprise inflation market news"}
+- {id: fed-06, category: fed_pivot, query: "jobs slowdown unemployment up", symbols: [SPY, IWM], paraphrase: "payrolls weaken and joblessness ticks higher on soft hiring", stuffed: "jobs jobs slowdown unemployment market"}
+- {id: fed-07, category: fed_pivot, query: "yield curve uninverts recession odds", symbols: [TLT, SPY], paraphrase: "bond curve normalizes as downturn fears fade", stuffed: "yield yield curve recession market update"}
+- {id: fed-08, category: fed_pivot, query: "real yields fall gold bid", symbols: [GLD, TLT], paraphrase: "inflation-adjusted borrowing costs drop and bullion rallies", stuffed: "real yields yields gold market news"}
+- {id: fed-09, category: fed_pivot, query: "hawkish surprise higher for longer", symbols: [TLT, QQQ], paraphrase: "policymakers warn restrictive stance stays as prices stay hot", stuffed: "hawkish hawkish higher longer market"}
+- {id: fed-10, category: fed_pivot, query: "balance sheet runoff QT liquidity", symbols: [SPY, TLT], paraphrase: "portfolio unwind drains reserves and tightens funding", stuffed: "balance sheet QT liquidity market"}
+- {id: fed-11, category: fed_pivot, query: "wage growth cools services inflation", symbols: [SPY], paraphrase: "pay gains moderate and service prices lose heat", stuffed: "wage wage growth services inflation market"}
+- {id: fed-12, category: fed_pivot, query: "Fed credibility anchor expectations", symbols: [TLT, GLD], paraphrase: "central bank resolve steadies long-run price outlook", stuffed: "Fed Fed credibility expectations market"}
+
+- {id: rot-01, category: sector_rotation, query: "sector rotation value over growth", symbols: [VTV, QQQ], paraphrase: "cyclicals lead as money shifts from expensive tech into cheap industry", stuffed: "sector sector rotation value growth market"}
+- {id: rot-02, category: sector_rotation, query: "banks rally rising yields financials", symbols: [XLF, KRE], paraphrase: "lenders climb as higher borrowing costs fatten lending margins", stuffed: "banks banks rally yields financials market"}
+- {id: rot-03, category: sector_rotation, query: "tech selloff semis drag Nasdaq", symbols: [QQQ, SMH], paraphrase: "chip weakness pulls the index lower in a broad software slide", stuffed: "tech tech selloff semis Nasdaq market"}
+- {id: rot-04, category: sector_rotation, query: "defensive bid utilities staples outperform", symbols: [XLU, XLP], paraphrase: "safe industry groups lead as power and household names hold up", stuffed: "defensive defensive utilities staples market"}
+- {id: rot-05, category: sector_rotation, query: "small caps breadth thrust IWM", symbols: [IWM, SPY], paraphrase: "broader market participation lifts smaller names past resistance", stuffed: "small caps breadth IWM market"}
+- {id: rot-06, category: sector_rotation, query: "energy leads materials lag", symbols: [XLE, XLB], paraphrase: "power producers top the board while miners trail", stuffed: "energy energy leads materials market"}
+- {id: rot-07, category: sector_rotation, query: "healthcare defensive earnings resilience", symbols: [XLV, SPY], paraphrase: "drug and device makers hold steady on solid results", stuffed: "healthcare healthcare defensive earnings market"}
+- {id: rot-08, category: sector_rotation, query: "REITs rate relief rally", symbols: [VNQ, TLT], paraphrase: "property trusts bounce as borrowing costs ease", stuffed: "REITs REITs rate relief market"}
+- {id: rot-09, category: sector_rotation, query: "industrials capex cycle orders", symbols: [XLI, SPY], paraphrase: "factory investment rebound drives heavy equipment demand", stuffed: "industrials industrials capex orders market"}
+- {id: rot-10, category: sector_rotation, query: "consumer discretionary slowdown retail sales", symbols: [XLY, XRT], paraphrase: "shopper spending cools and store chains warn on demand", stuffed: "consumer discretionary retail sales market"}
+- {id: rot-11, category: sector_rotation, query: "AI capex hyperscalers data center", symbols: [QQQ, SMH], paraphrase: "cloud giants raise infrastructure budgets on compute demand", stuffed: "AI AI capex hyperscalers data center market"}
+- {id: rot-12, category: sector_rotation, query: "momentum unwind crowded factors", symbols: [MTUM, SPY], paraphrase: "popular trades reverse as positioning squeezes out", stuffed: "momentum momentum unwind factors market"}
+
+- {id: sym-01, category: symbol_specific, query: "NVDA earnings data center guidance", symbols: [NVDA], paraphrase: "chipmaker results beat on compute demand with a strong outlook", stuffed: "NVDA NVDA earnings data center market"}
+- {id: sym-02, category: symbol_specific, query: "AAPL iPhone cycle services growth", symbols: [AAPL], paraphrase: "handset demand steadies and the software business expands", stuffed: "AAPL AAPL iPhone services market"}
+- {id: sym-03, category: symbol_specific, query: "TSLA deliveries margin pressure", symbols: [TSLA], paraphrase: "vehicle shipments miss as price cuts squeeze profitability", stuffed: "TSLA TSLA deliveries margin market"}
+- {id: sym-04, category: symbol_specific, query: "MSFT Azure cloud growth AI", symbols: [MSFT], paraphrase: "compute division accelerates on artificial intelligence workloads", stuffed: "MSFT MSFT Azure cloud AI market"}
+- {id: sym-05, category: symbol_specific, query: "SPY breakout volume confirmation", symbols: [SPY], paraphrase: "index pushes past resistance with expanding participation", stuffed: "SPY SPY breakout volume market"}
+- {id: sym-06, category: symbol_specific, query: "GLD safe haven bid real yields", symbols: [GLD], paraphrase: "bullion finds support as inflation-adjusted rates slip", stuffed: "GLD GLD safe haven yields market"}
+- {id: sym-07, category: symbol_specific, query: "TLT duration bottom yields peak", symbols: [TLT], paraphrase: "long bonds carve a low as borrowing costs top out", stuffed: "TLT TLT duration yields peak market"}
+- {id: sym-08, category: symbol_specific, query: "BTC ETF flows halving supply", symbols: [BTC-USD], paraphrase: "coin demand via funds meets tightening issuance", stuffed: "BTC BTC ETF halving supply market"}
+- {id: sym-09, category: symbol_specific, query: "JPM earnings net interest income", symbols: [JPM], paraphrase: "bank profits top on strong lending revenue", stuffed: "JPM JPM earnings interest income market"}
+- {id: sym-10, category: symbol_specific, query: "XOM buyback free cash flow", symbols: [XOM], paraphrase: "oil major returns cash as operations fund payouts", stuffed: "XOM XOM buyback cash flow market"}
+- {id: sym-11, category: symbol_specific, query: "AMZN AWS margin advertising", symbols: [AMZN], paraphrase: "cloud profits widen alongside strong ad sales", stuffed: "AMZN AMZN AWS margin advertising market"}
+- {id: sym-12, category: symbol_specific, query: "META capex Reality Labs losses", symbols: [META], paraphrase: "social giant spends on hardware bets that keep bleeding", stuffed: "META META capex Reality Labs market"}
+- {id: sym-13, category: symbol_specific, query: "VIX spike hedge protection bid", symbols: [VIX, SPY], paraphrase: "fear gauge jumps as traders rush for downside cover", stuffed: "VIX VIX spike hedge protection market"}
+- {id: sym-14, category: symbol_specific, query: "QQQ breadth mega cap concentration", symbols: [QQQ], paraphrase: "narrow leadership as giants carry the index alone", stuffed: "QQQ QQQ breadth mega cap market"}

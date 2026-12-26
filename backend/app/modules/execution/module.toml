@@ -1,0 +1,6 @@
+# Declarative metadata for the execution module (plan P2-5).
+name = "execution"
+version = "0.1.0"
+description = "Order service: size from the risk budget, gate on the policy, place, trim, close, halt, arm"
+prefix = "/api"
+permissions = []

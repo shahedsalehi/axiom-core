@@ -1,0 +1,6 @@
+# Declarative metadata for the notifications module (plan P3-3).
+name = "notify"
+version = "0.1.0"
+description = "Notification channel settings and a real test send (Telegram default)"
+prefix = "/api"
+permissions = []

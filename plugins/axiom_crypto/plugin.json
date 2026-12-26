@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "slug": "axiom_crypto",
+  "version": "1.0.0",
+  "description": "Optional crypto research extension: bar provider adapter, declarative overview UI, and read-only tool.",
+  "entrypoint": "axiom_crypto:AxiomCryptoPlugin",
+  "tier": "optional",
+  "license": "MIT",
+  "permissions": ["routes.mount", "ui.panel", "market_data.read", "data.provider", "agent.tools"],
+  "tools": [
+    {
+      "name": "crypto_ext_overview",
+      "description": "Summarize tracked crypto research pairs (24/7 market notice).",
+      "command": "overview",
+      "parameters": {"type": "object", "properties": {}},
+      "mutates": false,
+      "mcp_export": false
+    }
+  ],
+  "ui": {
+    "label": "Crypto Lab",
+    "icon": "bitcoin",
+    "views": [{"id": "main", "title": "Crypto Pairs", "data_endpoint": "GET /overview"}],
+    "links": [
+      {"label": "Crypto", "href": "/crypto"}
+    ]
+  }
+}

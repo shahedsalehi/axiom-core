@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "slug": "axiom_economy",
+  "version": "1.0.0",
+  "description": "Optional hybrid DSGE-ABM macro simulator plugin (all outputs explicitly labeled calibrated=false when uncalibrated).",
+  "entrypoint": "axiom_economy:AxiomEconomyPlugin",
+  "tier": "optional",
+  "license": "MIT",
+  "permissions": ["routes.mount", "ui.panel", "agent.tools", "files.write"],
+  "tools": [
+    {
+      "name": "econ_ext_briefing",
+      "description": "Return simulated macro regime & anomaly briefing (MODEL OUTPUT — calibrated=false unless explicitly calibrated).",
+      "command": "briefing",
+      "parameters": {"type": "object", "properties": {}},
+      "mutates": false,
+      "mcp_export": true,
+      "evidence": {"kind": "simulation", "calibrated": false}
+    }
+  ],
+  "ui": {
+    "label": "Economy Simulator",
+    "icon": "globe",
+    "views": [{"id": "main", "title": "Macro State", "data_endpoint": "GET /state"}],
+    "links": [
+      {"label": "Economy Simulator", "href": "/economy"},
+      {"label": "Scenario Lab", "href": "/economy/lab"},
+      {"label": "Economy Reports", "href": "/economy/reports"}
+    ]
+  }
+}

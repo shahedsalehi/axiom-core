@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "slug": "axiom_broker_desk",
+  "version": "1.0.0",
+  "description": "Optional swing-trading desk & remote Telegram paper-trade approval plugin (live unarmed by default; zero broker.live grant).",
+  "entrypoint": "axiom_broker_desk:AxiomBrokerDeskPlugin",
+  "tier": "optional",
+  "license": "MIT",
+  "permissions": [
+    "routes.mount",
+    "ui.panel",
+    "agent.tools",
+    "market_data.read",
+    "jobs.register",
+    "events.subscribe",
+    "events.publish",
+    "broker.paper"
+  ],
+  "settings_schema": {
+    "mode": {"type": "enum", "default": "paper", "options": ["paper", "live"], "label": "Execution Mode"},
+    "risk_pct": {"type": "number", "default": 1.0, "min": 0.1, "max": 5.0, "label": "Risk per Trade (% of household NAV)"},
+    "max_position_pct": {"type": "number", "default": 10.0, "min": 1.0, "max": 50.0, "label": "Max Position (% of NAV)"},
+    "telegram_enabled": {"type": "boolean", "default": false, "label": "Enable Telegram remote paper approvals"},
+    "telegram_bot_token": {"type": "string", "default": "", "secret": true, "label": "Telegram Bot Token"},
+    "telegram_chat_id": {"type": "string", "default": "", "label": "Allowed Telegram Chat ID"},
+    "alpaca_paper_key": {"type": "string", "default": "", "secret": true, "label": "Alpaca Paper API Key"},
+    "alpaca_paper_secret": {"type": "string", "default": "", "secret": true, "label": "Alpaca Paper Secret Key"}
+  },
+  "tools": [
+    {
+      "name": "broker_desk_paper_preview",
+      "description": "Compute deterministic risk-budget position size preview (never places an order; refuses shorts and missing stops).",
+      "command": "paper_preview",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {"type": "string"},
+          "side": {"type": "string", "enum": ["buy", "long", "short"]},
+          "entry": {"type": "number"},
+          "stop": {"type": "number"},
+          "household_nav": {"type": "number"}
+        },
+        "required": ["symbol", "entry", "stop", "household_nav"]
+      },
+      "mutates": false,
+      "mcp_export": false
+    }
+  ],
+  "ui": {
+    "label": "Swing Desk",
+    "icon": "briefcase",
+    "views": [{"id": "main", "title": "Swing Desk", "data_endpoint": "GET /readiness"}],
+    "links": [
+      {"label": "Today", "href": "/today"},
+      {"label": "Portfolio", "href": "/portfolio"},
+      {"label": "Brokers", "href": "/brokers"},
+      {"label": "Blotter", "href": "/blotter"},
+      {"label": "Weekly Review", "href": "/review"},
+      {"label": "Stress Book", "href": "/stressbook"}
+    ]
+  }
+}
